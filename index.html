@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0b1530">
 
 <!-- Pré-visualização ao compartilhar no WhatsApp/Instagram.
-     Depois de publicar, troque "https://SEU-DOMINIO" pelo endereço real do site. -->
+     Se o endereço do site na Netlify for outro, troque "pesquisa-anaer.netlify.app" abaixo. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pesquisa ANAER · Planos de Saúde para Aeronautas">
 <meta property="og:description" content="Sua resposta é anônima e ajuda a ANAER a negociar melhores planos para a categoria.">
-<meta property="og:image" content="https://SEU-DOMINIO/og-image.png">
+<meta property="og:image" content="https://pesquisa-anaer.netlify.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -148,8 +148,11 @@
   .q-hint{font-size:13.5px;color:var(--muted);margin:-6px 0 12px 42px}
 
   .options{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-left:42px}
-  .options.compact{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
-  .opt label span{min-width:0;overflow-wrap:break-word}
+  /* botões curtos: se ajustam ao texto e descem de linha inteiros, sem quebrar palavra */
+  .options.compact{display:flex;flex-wrap:wrap}
+  .options.compact .opt{flex:1 1 120px;min-width:max-content}
+  .options.compact .opt label{white-space:nowrap}
+  .opt label span{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none}
   .opt{position:relative}
   .opt input{position:absolute;opacity:0;inset:0;pointer-events:none}
   .opt label{
@@ -231,7 +234,8 @@
     .q > .field{margin-left:0;width:100%}
     .options{grid-template-columns:1fr 1fr}
     .options.single-col{grid-template-columns:1fr}
-    .options.compact{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+    .options.compact{gap:8px}
+    .options.compact .opt{flex-basis:84px}
     .options.compact .opt label{padding:12px 12px;gap:8px}
     .dots{display:none}
     .btn{padding:13px 20px}
@@ -312,7 +316,7 @@
 
 <footer>
   ANAER · Associação Nacional dos Aeronautas<br>
-  <a href="mailto:contato@anaer.org">contato@anaer.org</a> · <a href="https://wa.me/5561995819812" target="_blank" rel="noopener">(61) 99581-9812</a>
+  <a href="https://wa.me/5561995819812" target="_blank" rel="noopener">WhatsApp: (61) 99581-9812</a>
 </footer>
 
 <script>
